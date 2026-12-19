@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="نشان مانیتور بزرگمهر">
+  <defs>
+    <linearGradient id="bmBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#12544C"/>
+      <stop offset="1" stop-color="#082A26"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="15" fill="url(#bmBg)"/>
+  <!-- monitor frame -->
+  <rect x="12.5" y="15" width="39" height="26" rx="4" fill="none" stroke="#EAF2EF" stroke-width="2.8"/>
+  <!-- one period of a test signal on the screen -->
+  <path d="M17.5 29.5c3.2-9.5 6.5-9.5 9.7 0s6.5 9.5 9.7 0 6.5-9.5 9.7 0" fill="none" stroke="#E8892B" stroke-width="3" stroke-linecap="round"/>
+  <!-- stand -->
+  <path d="M32 41v6.5M24 50h16" fill="none" stroke="#EAF2EF" stroke-width="2.8" stroke-linecap="round"/>
+</svg>
