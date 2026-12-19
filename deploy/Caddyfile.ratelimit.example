@@ -1,0 +1,52 @@
+# Caddyfile — نسخهٔ دارای محدودکنندهٔ نرخ (Rate Limit)
+#
+# ⚠️ نسخهٔ استاندارد Caddy (نصب‌شده با apt) ماژول rate limit ندارد.
+# برای این پیکربندی باید Caddy را «با پلاگین» بسازید یا باینری سفارشی بگیرید:
+#
+#   روش ۱ — ساخت با xcaddy (به Go نیاز دارد):
+#     xcaddy build --with github.com/mholt/caddy-ratelimit
+#
+#   روش ۲ — باینری سفارشی بدون Go، از صفحهٔ رسمی:
+#     https://caddyserver.com/download  → در بخش Package اضافه کنید:
+#     github.com/mholt/caddy-ratelimit
+#
+# سپس باینری جدید را جای /usr/bin/caddy بگذارید و:
+#     sudo systemctl reload caddy
+#
+# پلاگین mholt/caddy-ratelimit (از نویسندهٔ خود Caddy) الگوریتم Token Bucket است
+# و به درخواست‌های اضافه کد 429 با هدر Retry-After برمی‌گرداند.
+# سینتکس دقیق را با README پلاگین چک کنید: https://github.com/mholt/caddy-ratelimit
+
+your-domain.ir, www.your-domain.ir {
+	root * /var/www/manitor
+	encode gzip zstd
+	file_server
+
+	# محدودسازی نرخ — همهٔ زون‌ها داخل یک بلوک rate_limit تعریف می‌شوند
+	rate_limit {
+		# هر IP: حداکثر ۳۰ درخواست در هر ۵ ثانیه (کل سایت)
+		zone site {
+			key    {remote_host}
+			events 30
+			window 5s
+		}
+
+		# فونت‌ها و تصاویر: حداکثر ۱۲۰ درخواست در دقیقه برای هر IP
+		zone assets {
+			match {
+				path /assets/*
+			}
+			key    {remote_host}
+			events 120
+			window 1m
+		}
+	}
+
+	@assets path /assets/*
+	header @assets Cache-Control "public, max-age=31536000, immutable"
+
+	header {
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+	}
+}

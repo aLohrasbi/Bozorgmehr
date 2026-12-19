@@ -1,0 +1,24 @@
+# Caddyfile — نمونه برای سایت مانیتور بزرگمهر
+#
+# ۱) your-domain.ir را با دامنهٔ واقعی خودتان عوض کنید
+# ۲) این فایل را در /etc/caddy/Caddyfile بگذارید
+# ۳) sudo systemctl reload caddy
+#
+# Caddy گواهی HTTPS را خودکار از Let's Encrypt می‌گیرد و تمدید می‌کند.
+# فقط مطمئن شوید رکورد A دامنه به IP سرور اشاره می‌کند.
+
+your-domain.ir, www.your-domain.ir {
+	root * /var/www/manitor
+	encode gzip zstd
+	file_server
+
+	# فونت‌ها، تصاویر و اسکریپت‌ها: کش طولانی (فایل‌ها با تغییر نام نسخه می‌گیرند)
+	@assets path /assets/*
+	header @assets Cache-Control "public, max-age=31536000, immutable"
+
+	# امنیت پایه
+	header {
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+	}
+}

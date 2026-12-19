@@ -1,0 +1,39 @@
+# nginx.conf — نمونهٔ سرور بلاک برای سایت مانیتور بزرگمهر
+#
+# ۱) your-domain.ir را با دامنهٔ واقعی عوض کنید
+# ۲) فایل را در /etc/nginx/sites-available/manitor بگذارید
+# ۳) sudo ln -s /etc/nginx/sites-available/manitor /etc/nginx/sites-enabled/
+# ۴) sudo nginx -t && sudo systemctl reload nginx
+# ۵) برای HTTPS: sudo apt install certbot python3-certbot-nginx && sudo certbot --nginx -d your-domain.ir -d www.your-domain.ir
+
+server {
+    listen 80;
+    listen [::]:80;
+    server_name your-domain.ir www.your-domain.ir;
+
+    root /var/www/manitor;
+    index index.html;
+
+    gzip on;
+    gzip_comp_level 6;
+    gzip_types text/plain text/css application/javascript application/json image/svg+xml application/ld+json;
+
+    # فونت‌ها و تصاویر: کش طولانی
+    location /assets/ {
+        expires 365d;
+        add_header Cache-Control "public, immutable";
+        access_log off;
+    }
+
+    # HTML همیشه تازه
+    location ~* \.html$ {
+        add_header Cache-Control "no-cache";
+    }
+
+    error_page 404 /404.html;
+
+    # فایل‌های مخفی را سرو نکن
+    location ~ /\. {
+        deny all;
+    }
+}
