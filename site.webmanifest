@@ -1,0 +1,26 @@
+{
+  "name": "مانیتور بزرگمهر — تعمیر مانیتور، لپ‌تاپ، پرینتر و تلویزیون در تهران",
+  "short_name": "بزرگمهر",
+  "description": "مرکز تعمیر مانیتور، لپ‌تاپ، پرینتر و تلویزیون در خیابان ایرانشهر شمالی تهران.",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#EEF0EB",
+  "theme_color": "#0D3B36",
+  "icons": [
+    {
+      "src": "/assets/img/logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/img/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
