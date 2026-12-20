@@ -30,7 +30,7 @@ def read(p):
     return io.open(p, encoding="utf-8").read()
 
 
-ASSET_VERSION = "2"  # بعد از هر تغییر در css/js/لوگو یکی بالا ببرید تا مرورگرها نسخهٔ تازه را بگیرند
+ASSET_VERSION = "12"  # بعد از هر تغییر در css/js/لوگو یکی بالا ببرید تا مرورگرها نسخهٔ تازه را بگیرند
 _BUST = re.compile(r'((?:src|href)="(?:\.\./)*assets/(?:css|js|img)/[^"?#]+\.(?:css|js|svg|png))"')
 
 
@@ -53,6 +53,7 @@ SIGS = [("M6.6 3h3l1.5 4-2 1.5", "phone"), ("M12 21s7-5.6 7-11a7 7 0 1 0-14 0", 
         ("M11 16.95V7.05", "shield")]
 SYMPTOM = [("مانیتور تصویر ندارد", "mon_off"), ("چند ثانیه", "mon_timer"), ("خط عمودی", "mon_line"),
            ("لکهٔ سفید", "mon_spot"), ("سوسو", "mon_flick"), ("وزوز", "mon_buzz"),
+           ("آل‌این‌وان روشن نمی‌شود", "aio_off"), ("آل‌این‌وان داغ", "aio_heat"),
            ("لپ‌تاپ روشن نمی‌شود", "lap_off"), ("شارژ نمی‌شود", "lap_nochg"), ("داغ شدن", "lap_heat"),
            ("کاغذ می‌خورد", "pr_jam"), ("چاپ خط‌دار", "pr_lines"), ("تلویزیون صدا دارد", "tv_sound"),
            ("چند لحظه روشن", "tv_power")]
@@ -128,18 +129,49 @@ def swap_chrome(html, base, active):
     return html, {"header": n1, "footer": n2, "callbar": n3}
 
 
-FIX_ITEMS = [("تعمیر مانیتور بدون تصویر", "monitor-repair/index.html"), ("تعمیر بک‌لایت مانیتور", "monitor-repair/backlight/index.html"),
-             ("تعمیر برد تغذیه مانیتور", "monitor-repair/power-board/index.html"), ("تعویض پنل مانیتور", "monitor-repair/panel-replacement/index.html"),
-             ("تعمیر مادربرد لپ‌تاپ", "laptop-repair/motherboard/index.html"), ("تعویض صفحهٔ لپ‌تاپ", "laptop-repair/screen-replacement/index.html"),
-             ("تعویض باطری لپ‌تاپ", "laptop-repair/battery-replacement/index.html"), ("ارتقای لپ‌تاپ", "laptop-repair/upgrade/index.html"),
-             ("تعمیر پرینتر لیزری", "printer-repair/laser/index.html"), ("تعمیر پرینتر جوهرافشان", "printer-repair/inkjet/index.html"),
-             ("تعمیر بک‌لایت تلویزیون", "tv-repair/backlight/index.html"), ("تعمیر برد تلویزیون", "tv-repair/board/index.html"),
-             ("تعمیر کامپیوتر رومیزی", "computer-repair/index.html"), ("فروشگاه قطعات و لوازم", "shop/index.html")]
+FIX_ITEMS = [("تعمیر مانیتور بدون تصویر", "monitor-repair/index.html", "monitor"),
+             ("تعمیر بک‌لایت مانیتور", "monitor-repair/backlight/index.html", "monitor"),
+             ("تعمیر برد تغذیه مانیتور", "monitor-repair/power-board/index.html", "monitor"),
+             ("تعویض پنل مانیتور", "monitor-repair/panel-replacement/index.html", "monitor"),
+             ("تعمیر مادربرد لپ‌تاپ", "laptop-repair/motherboard/index.html", "laptop"),
+             ("تعویض صفحهٔ لپ‌تاپ", "laptop-repair/screen-replacement/index.html", "laptop"),
+             ("تعویض باطری لپ‌تاپ", "laptop-repair/battery-replacement/index.html", "laptop"),
+             ("ارتقای SSD و رم لپ‌تاپ", "laptop-repair/upgrade/index.html", "laptop"),
+             ("تعمیر آل‌این‌وان (All-in-One)", "all-in-one-repair/index.html", "aio"),
+             ("تعمیر بک‌لایت تلویزیون", "tv-repair/backlight/index.html", "tv"),
+             ("تعمیر برد تلویزیون", "tv-repair/board/index.html", "tv"),
+             ("تعمیر کامپیوتر رومیزی", "computer-repair/index.html", "pc"),
+             ("تعمیر پرینتر لیزری", "printer-repair/laser/index.html", "printer"),
+             ("تعمیر پرینتر جوهرافشان", "printer-repair/inkjet/index.html", "printer"),
+             ("فروشگاه قطعات و لوازم", "shop/index.html", "store")]
 
 
 def fixlist(base):
-    lis = "".join(f'        <li><a href="{base}{h}">{t}</a></li>\n' for t, h in FIX_ITEMS)
-    return f'  <nav class="fixlist" aria-label="خدمات مرکز">\n    <div class="wrap">\n      <ul>\n{lis}      </ul>\n    </div>\n  </nav>\n\n'
+    def group(dup=False):
+        aria = ' aria-hidden="true"' if dup else ''
+        tab = ' tabindex="-1"' if dup else ''
+        lis = "".join(
+            f'          <li><a href="{base}{h}"{tab}><span class="fixpill__ico" aria-hidden="true">{S.icon(ico)}</span><span>{t}</span></a></li>\n'
+            for t, h, ico in FIX_ITEMS
+        )
+        return f'        <ul class="fixrail__group"{aria}>\n{lis}        </ul>\n'
+    return (
+        '  <nav class="fixlist" aria-label="خدمات سریع مرکز" data-rail>\n'
+        '    <div class="wrap fixlist__in">\n'
+        '      <button class="fixrail__btn" type="button" data-rail-dir="1" aria-label="مشاهدهٔ خدمات قبلی">'
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>'
+        '</button>\n'
+        '      <div class="fixrail__viewport" data-rail-vp>\n'
+        '        <div class="fixrail__track" data-rail-track>\n'
+        + group(False) + group(True) +
+        '        </div>\n'
+        '      </div>\n'
+        '      <button class="fixrail__btn" type="button" data-rail-dir="-1" aria-label="مشاهدهٔ خدمات بعدی">'
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>'
+        '</button>\n'
+        '    </div>\n'
+        '  </nav>\n'
+    )
 
 
 # ---------------------------------------------------------------- home
@@ -153,8 +185,8 @@ def do_home():
     # hero: remove the old art, drop the highlight, install the bench readout
     h, k1 = re.subn(r'      <div class="hero__art">.*?\n      </div>(?=\n    </div>\n  </section>)', lambda m: S.bench("").lstrip("\n"), h, flags=re.S)
     h, k2 = re.subn(r'  <div class="ticker" aria-hidden="true">.*?\n  </div>\n', lambda m: fixlist(""), h, flags=re.S)
-    # specialised services, linked from the home page
-    h, k3 = re.subn(r'(  <!-- ================= WHY ================= -->)', lambda m: S.related("", "خدمات تخصصی‌تر مرکز") + "\n\n" + m.group(1), h, flags=re.S)
+    # compact homepage: no link wall in the middle
+    k3 = 0
     # JSON-LD: richer offer catalog
     def ld_repl(m):
         data = json.loads(m.group(1))
@@ -164,14 +196,16 @@ def do_home():
                       ("تعمیر برد تغذیه مانیتور", "monitor-repair/power-board/"), ("تعویض پنل مانیتور", "monitor-repair/panel-replacement/"),
                       ("تعمیر لپ‌تاپ", "laptop-repair/"), ("تعمیر مادربرد لپ‌تاپ", "laptop-repair/motherboard/"),
                       ("تعویض صفحهٔ لپ‌تاپ", "laptop-repair/screen-replacement/"), ("تعویض باطری لپ‌تاپ", "laptop-repair/battery-replacement/"),
-                      ("ارتقای لپ‌تاپ", "laptop-repair/upgrade/"), ("تعمیر پرینتر", "printer-repair/"),
-                      ("تعمیر پرینتر لیزری", "printer-repair/laser/"), ("تعمیر پرینتر جوهرافشان", "printer-repair/inkjet/"),
+                      ("ارتقای لپ‌تاپ", "laptop-repair/upgrade/"),
+                      ("تعمیر آل‌این‌وان", "all-in-one-repair/"),
                       ("تعمیر تلویزیون", "tv-repair/"), ("تعمیر بک‌لایت تلویزیون", "tv-repair/backlight/"),
-                      ("تعمیر برد تلویزیون", "tv-repair/board/"), ("تعمیر کامپیوتر رومیزی", "computer-repair/")]:
+                      ("تعمیر برد تلویزیون", "tv-repair/board/"), ("تعمیر کامپیوتر رومیزی", "computer-repair/"),
+                      ("تعمیر پرینتر", "printer-repair/"), ("تعمیر پرینتر لیزری", "printer-repair/laser/"),
+                      ("تعمیر پرینتر جوهرافشان", "printer-repair/inkjet/")]:
             offers.append({"@type": "Offer", "itemOffered": {"@type": "Service", "name": nm, "url": DOMAIN + "/" + u}})
         biz["hasOfferCatalog"]["itemListElement"] = offers
         biz["slogan"] = "اول عیب را پیدا می‌کنیم، بعد هزینه را می‌گوییم"
-        biz["knowsAbout"] = ["تعمیر مانیتور", "تعمیر برد تغذیه", "بک‌لایت", "تعمیر مادربرد لپ‌تاپ", "تعمیر پرینتر", "تعمیر تلویزیون"]
+        biz["knowsAbout"] = ["تعمیر مانیتور", "تعمیر برد تغذیه", "بک‌لایت", "تعمیر مادربرد لپ‌تاپ", "سرویس دوره‌ای لپ‌تاپ", "تعمیر آل‌این‌وان", "تعمیر تلویزیون", "تعمیر پرینتر"]
         return '<script type="application/ld+json">\n' + json.dumps(data, ensure_ascii=False, indent=2) + "\n</script>"
     h, k4 = re.subn(r'<script type="application/ld\+json">\s*(\{.*?\})\s*</script>', ld_repl, h, count=1, flags=re.S)
     write(p, h)
@@ -182,6 +216,7 @@ def do_home():
 CUT_CAPTION = {"monitor": "نمای فنی مانیتور. هر شماره، بخشی است که جداگانه تست و تعمیر می‌شود؛ با کلیک روی هر بخش، صفحهٔ همان خدمت باز می‌شود.",
                "laptop": "نمای فنی لپ‌تاپ. هر شماره، بخشی است که جداگانه تست و تعمیر می‌شود؛ با کلیک روی هر بخش، صفحهٔ همان خدمت باز می‌شود.",
                "printer": "نمای فنی پرینتر. هر شماره، بخشی است که جداگانه تست و تعمیر می‌شود؛ با کلیک روی هر بخش، صفحهٔ همان خدمت باز می‌شود.",
+               "aio": "نمای فنی آل‌این‌وان. هر شماره، بخشی است که روی میز تست جداگانه بررسی و تعمیر می‌شود.",
                "tv": "نمای فنی تلویزیون. هر شماره، بخشی است که جداگانه تست و تعمیر می‌شود؛ با کلیک روی هر بخش، صفحهٔ همان خدمت باز می‌شود."}
 
 
@@ -196,8 +231,9 @@ def do_service(slug, active):
     h, k1 = re.subn(r'(<section class="phero">\s*)<div class="wrap">(.*?)\n    </div>(\s*</section>)',
                     lambda m: m.group(1) + '<div class="wrap phero--split">\n      <div>' + m.group(2) + "\n      </div>\n      " + fig + "\n    </div>" + m.group(3),
                     h, count=1, flags=re.S)
-    h, k2 = re.subn(r'  <section class="section">\s*<div class="wrap">\s*<div class="sec-head[^"]*">\s*<h2>خدمات مرتبط</h2>\s*</div>.*?\n  </section>',
-                    lambda m: S.related("../").rstrip("\n"), h, count=1, flags=re.S)
+    rel_repl = "" if slug == "laptop-repair" else S.related("../").rstrip("\n")
+    h, k2 = re.subn(r'\n?  <section class="section">\s*<div class="wrap">\s*<div class="sec-head[^"]*">\s*<h2>خدمات مرتبط</h2>\s*</div>.*?\n  </section>',
+                    lambda m: ("\n" + rel_repl) if rel_repl else "", h, count=1, flags=re.S)
     write(p, h)
     log(f"{p}: {n} icons={st} chrome={nc} cutaway={k1} related={k2}")
 
@@ -222,18 +258,11 @@ def extra_services(h):
           <div class="svc__icon">{S.icon("pc")}</div>
           <h3>تعمیر کامپیوتر رومیزی</h3>
           <p>سیستم‌های رومیزی خانگی و اداری؛ روشن نمی‌شود، ری‌استارت می‌کند، هنگ می‌کند.</p>
-          <ul class="svc__list"><li>منبع تغذیه</li><li>مادربرد</li><li>ارتقا</li><li>سرویس</li></ul>
+          <ul class="svc__list"><li>منبع تغذیه</li><li>مادربرد</li><li>ارتقا</li><li>سرویس دوره‌ای</li></ul>
           <a class="svc__more" href="../computer-repair/index.html">جزئیات تعمیر کامپیوتر</a>
         </article>
-        <article class="svc">
-          <div class="svc__icon">{S.icon("store")}</div>
-          <h3>فروشگاه قطعات</h3>
-          <p>قطعات یدکی و لوازم جانبی مانیتور، لپ‌تاپ، پرینتر و تلویزیون؛ قیمت و موجودی را بپرسید.</p>
-          <ul class="svc__list"><li>کابل</li><li>آداپتور</li><li>باطری</li><li>غلتک</li></ul>
-          <a class="svc__more" href="../shop/index.html">دیدن محصولات فروشگاه</a>
-        </article>
 '''
-    h, a = re.subn(r'<div class="grid grid--2">', '<div class="grid grid--3">', h, count=1)
+    h, a = re.subn(r'<div class="grid grid--2"', '<div class="grid grid--3"', h, count=1)
     h, b = re.subn(r'(\n      </div>)(\s*<p class="note)', lambda m: cards.rstrip("\n") + m.group(1) + m.group(2), h, count=1)
     h, c = re.subn(r'(\n  <section class="section section--tight">)', lambda m: S.related("../").rstrip("\n") + m.group(1), h, count=1)
     return h, f"services grid={a} cards={b} linkcols={c}"
@@ -269,11 +298,12 @@ def extra_blog(h):
 
 
 # ---------------------------------------------------------------- new pages: services
-BRING = {"monitor": ["کابل برق و کابل تصویر", "آداپتور، برای مانیتورهای آداپتوری", "اگر مشکل با یک دستگاه خاص است، آن دستگاه هم اگر ممکن است"],
-         "laptop": ["شارژر دستگاه", "اگر عیب با یک برنامه یا بازی خاص رخ می‌دهد، نامش را یادداشت کنید"],
-         "printer": ["چند نمونهٔ چاپ معیوب", "کابل برق و USB", "کاغذی که معمولاً در دستگاه می‌گذارید"],
-         "tv": ["ریموت دستگاه", "اگر عیب با یک ورودی خاص است، آن دستگاه (مثلاً گیرنده) هم اگر ممکن است"],
-         "pc": ["فقط کیس؛ مانیتور و کیبورد لازم نیست", "کابل برق", "اگر عیب با یک برنامه خاص رخ می‌دهد، نامش را یادداشت کنید"]}
+BRING = {"monitor": ["آداپتور در مدل‌های آداپتوردار", "کابل برق در صورت خاص بودن سوکت", "اگر مشکل با یک دستگاه خاص است، آن را هنگام تحویل توضیح دهید"],
+         "laptop": ["آداپتور شارژ و کابل آن", "اگر عیب با یک برنامه یا بازی خاص رخ می‌دهد، نامش را یادداشت کنید"],
+         "aio": ["آداپتور و کابل برق اصلی دستگاه", "اگر کیبورد یا ماوس بی‌سیم اختصاصی دارد و مشکل از آن است، همراه بیاورید", "اگر عیب با برنامه یا شرایط خاصی رخ می‌دهد، یادداشت کنید"],
+         "printer": ["کابل برق در صورت خاص بودن سوکت", "اگر دستگاه چاپ می‌گیرد و ایراد در کیفیت چاپ است (خط، لکه یا کم‌رنگ بودن)، یک نمونهٔ چاپ‌شده همراه بیاورید", "اگر کارتریج یا تانک تازه عوض کرده‌اید، هنگام تحویل بگویید"],
+         "tv": ["کابل برق و ریموت دستگاه", "برای مدل‌های بزرگ‌تر از ۵۵ اینچ، پیش از حمل تلفنی هماهنگ کنید"],
+         "pc": ["فقط کیس؛ مانیتور و کیبورد لازم نیست", "کابل برق در صورت خاص بودن سوکت", "اگر عیب با یک برنامه خاص رخ می‌دهد، نامش را یادداشت کنید"]}
 BRING_TITLE = "همراه دستگاه چه بیاورید؟"
 
 
@@ -421,7 +451,7 @@ def service_page(P):
       </div>
     </div>
   </section>
-''' + S.related(base).rstrip("\n") + "\n" + S.cta(base, h2, p2) + "\n</main>\n" + S.footer(base) + S.callbar() + "</body>\n</html>\n")
+''' + ("" if path.startswith("laptop-repair/") else S.related(base).rstrip("\n") + "\n") + S.cta(base, h2, p2) + "\n</main>\n" + S.footer(base) + S.callbar() + "</body>\n</html>\n")
     write(path, html)
     return path
 
@@ -493,7 +523,7 @@ def article_page(P):
       <div class="card" style="margin-top:32px;display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between">
         <div>
           <h3 style="margin-bottom:.2em">دستگاه را بررسی کنیم؟</h3>
-          <p style="margin:0">ایرانشهر شمالی، ساختمان خسرو، طبقهٔ دوم، واحد ۶، شنبه تا پنجشنبه ۹:۳۰ تا ۱۹:۰۰</p>
+          <p style="margin:0">{S.ADDR_HOURS_HTML}</p>
         </div>
         <a class="btn btn--accent" href="tel:{S.TEL}">{S.TEL_FA}</a>
       </div>
@@ -518,10 +548,14 @@ def article_page(P):
 # ---------------------------------------------------------------- sitemap
 def build_sitemap():
     urls = [("", 1.0, "weekly"), ("services/", 0.9, "monthly"), ("monitor-repair/", 1.0, "weekly"), ("laptop-repair/", 0.9, "weekly"),
-            ("printer-repair/", 0.9, "weekly"), ("tv-repair/", 0.9, "weekly"), ("shop/", 0.8, "weekly"), ("blog/", 0.8, "weekly"),
-            ("about/", 0.6, "yearly"), ("contact/", 0.7, "yearly")]
+            ("all-in-one-repair/", 0.9, "weekly"), ("tv-repair/", 0.9, "weekly"), ("printer-repair/", 0.8, "weekly"),
+            ("shop/", 0.8, "weekly"), ("blog/", 0.8, "weekly"), ("about/", 0.6, "yearly"), ("contact/", 0.7, "yearly")]
+    seen = {u for u, _, _ in urls}
     for P in C1.PAGES + C2.PAGES:
-        urls.append((P["path"].replace("index.html", ""), 0.8, "monthly"))
+        u = P["path"].replace("index.html", "")
+        if u not in seen:
+            urls.append((u, 0.8, "monthly"))
+            seen.add(u)
     urls += [("blog/" + s + "/", 0.7, "monthly") for s in ["monitor-no-display", "laptop-overheating", "printer-paper-jam", "tv-backlight"]]
     urls += [("blog/" + P["slug"] + "/", 0.7, "monthly") for P in A.POSTS]
     out = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
@@ -557,8 +591,9 @@ if __name__ == "__main__":
     do_plain("blog/index.html", "../", "blog", extra_blog)
     for s in ["monitor-no-display", "laptop-overheating", "printer-paper-jam", "tv-backlight"]:
         do_plain(f"blog/{s}/index.html", "../../", "blog")
-    # 404: no chrome, just the generic clean-up
+    # 404: keep minimal chrome, inject dark-theme boot script + theme toggle
     h = read("404.html")
+    h = add_fx(h)
     h, n = strip_generic(h)
     write("404.html", h)
     log(f"404.html: {n}")

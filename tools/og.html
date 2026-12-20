@@ -1,79 +1,43 @@
 <!doctype html>
-<!-- منبع تصویر اشتراک‌گذاری (۱۲۰۰×۶۳۰). رندر:
-     chrome --headless=new --hide-scrollbars --window-size=1200,630 --screenshot=../assets/img/og-cover.png tools/og.html -->
-<html lang="fa" dir="rtl">
-<head>
-<meta charset="utf-8">
-<style>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8"><style>
+@page{size:1200px 630px;margin:0}
 @font-face{font-family:Vazirmatn;src:url(../assets/fonts/Vazirmatn-Regular.woff2) format("woff2");font-weight:400}
 @font-face{font-family:Vazirmatn;src:url(../assets/fonts/Vazirmatn-Medium.woff2) format("woff2");font-weight:500}
 @font-face{font-family:Vazirmatn;src:url(../assets/fonts/Vazirmatn-Bold.woff2) format("woff2");font-weight:700}
-html,body{margin:0;width:1200px;height:630px;overflow:hidden}
-body{
-  font-family:Vazirmatn,Tahoma,sans-serif;background:#EEF0EB;color:#13201E;position:relative;
-  background-image:linear-gradient(rgba(19,32,30,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(19,32,30,.09) 1px,transparent 1px);
-  background-size:40px 40px;
-}
-.card{position:absolute;inset:0;background:#EEF0EB;
-  -webkit-mask-image:linear-gradient(90deg,transparent 22%,#000 52%);mask-image:linear-gradient(90deg,transparent 22%,#000 52%)}
-.in{position:absolute;inset:0;padding:54px 60px;display:grid;grid-template-columns:1fr 470px;gap:48px;align-items:center}
-.brand{display:flex;align-items:center;gap:14px}
-.brand img{width:66px;height:66px}
-.brand b{display:block;font-size:30px;color:#0D3B36;line-height:1.3}
-.brand small{display:block;font-size:15px;color:#5B6966}
-h1{font-size:54px;line-height:1.32;margin:26px 0 14px;letter-spacing:-.01em;max-width:13ch}
-.lead{font-size:21px;line-height:1.85;color:#384845;margin:0;max-width:38ch}
-.meta{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:26px;font-size:17px;color:#384845}
-.meta b{color:#0D3B36;font-size:20px}
-.bench{background:linear-gradient(160deg,#10403A,#08231F 70%);border-radius:18px;padding:18px;color:#EAF2EF;border:1px solid rgba(255,255,255,.09)}
-.top{display:flex;align-items:center;gap:10px;font-size:14px;padding:0 4px 12px;color:rgba(234,242,239,.7)}
-.led{width:9px;height:9px;border-radius:50%;background:#E8892B}
-.top b{color:#fff}
-.screen{position:relative;background:#061B18;border:1px solid rgba(255,255,255,.1);border-radius:10px;aspect-ratio:434/214;overflow:hidden}
-.screen svg{position:absolute;inset:0;width:100%;height:100%}
-.tag{position:absolute;font-size:12px;color:rgba(234,242,239,.75);background:rgba(6,27,24,.8);padding:2px 8px;border-radius:6px}
-.t1{top:10px;right:10px}.t2{bottom:12px;left:22px;color:#F6B36B;border:1px solid rgba(232,137,43,.45);background:rgba(35,20,6,.8)}
-.rows{list-style:none;margin:12px 0 0;padding:0;border-top:1px solid rgba(255,255,255,.1)}
-.rows li{display:flex;align-items:center;padding:9px 4px;border-bottom:1px solid rgba(255,255,255,.08);font-size:15px}
-.rows b{font-weight:500;color:rgba(234,242,239,.88)}
-.rows span{margin-inline-start:auto;font-weight:700;display:flex;align-items:center;gap:7px}
-.ok{color:#6FD3B4}.bad{color:#F6B36B}
-.i{width:7px;height:7px;border-radius:50%;background:currentColor;display:inline-block}
-.res{margin:10px 0 0;padding:10px 12px;border-radius:10px;background:rgba(232,137,43,.13);color:#F9DCBB;font-size:13px;line-height:1.75}
-.res b{color:#fff}
-</style>
-</head>
-<body>
-<div class="card"></div>
-<div class="in">
-  <div>
-    <div class="brand">
-      <img src="../assets/img/logo.svg" alt="">
-      <div><b>مانیتور بزرگمهر</b><small>تعمیرات مانیتور، لپ‌تاپ، پرینتر و تلویزیون</small></div>
-    </div>
-    <h1>اول عیب را پیدا می‌کنیم، بعد هزینه را می‌گوییم</h1>
-    <p class="lead">عیب‌یابی روی میز تست، تعمیر برد به‌جای تعویض آن و تست کامل پیش از تحویل؛ در ایرانشهر شمالی تهران.</p>
-    <div class="meta"><span><b>۰۲۱۸۸۸۳۱۵۴۲</b></span><span>شنبه تا پنجشنبه ۹:۳۰ تا ۱۹:۰۰</span></div>
-  </div>
-  <div class="bench">
-    <div class="top"><span class="led"></span><b>میز تست: مانیتور</b><span style="margin-inline-start:auto;color:#F6B36B;font-weight:700">عیب پیدا شد</span></div>
-    <div class="screen">
-      <svg viewBox="0 0 480 236" preserveAspectRatio="none" aria-hidden="true">
-        <defs><pattern id="g" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0v24" fill="none" stroke="#fff" stroke-opacity=".07"/></pattern></defs>
-        <rect width="480" height="236" fill="url(#g)"/>
-        <path d="M16 118h448" stroke="#fff" stroke-opacity=".16"/>
-        <path d="M24 118H70c8 0 8-62 16-62s8 62 16 62H124c8 0 8-62 16-62s8 62 16 62H178c8 0 8-62 16-62s8 62 16 62H232c8 0 8-62 16-62s8 62 16 62H270" fill="none" stroke="#7FDCC0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-        <path d="M270 118h30c6 0 6-10 12-10s6 10 12 10h142" fill="none" stroke="#F6B36B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
-      <span class="tag t1">خروجی درایور بک‌لایت</span><span class="tag t2">قطع خروجی</span>
-    </div>
-    <ul class="rows">
-      <li><b>ورودی تصویر</b><span class="ok"><i class="i"></i>سالم</span></li>
-      <li><b>برد تغذیه</b><span class="ok"><i class="i"></i>سالم</span></li>
-      <li><b>نوارهای بک‌لایت</b><span class="bad"><i class="i"></i>عیب</span></li>
-    </ul>
-    <p class="res"><b>عیب از بک‌لایت است، نه پنل.</b> هزینهٔ تعمیر پیش از شروع کار اعلام می‌شود.</p>
-  </div>
-</div>
-</body>
-</html>
+*{box-sizing:border-box}html,body{margin:0;padding:0;width:1200px;height:630px;overflow:hidden}
+body{font-family:Vazirmatn,Tahoma,sans-serif;background:#EEF0EB;color:#13201E;background-image:linear-gradient(rgba(19,32,30,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(19,32,30,.07) 1px,transparent 1px);background-size:40px 40px}
+.layout{display:table;width:1200px;height:630px;table-layout:fixed;padding:40px 54px}
+.col-copy{display:table-cell;vertical-align:middle;width:580px;padding-left:44px}.col-art{display:table-cell;vertical-align:middle;width:512px}
+.brand-tbl{display:table;margin-bottom:20px}.brand-ico{display:table-cell;vertical-align:middle;width:66px}.brand-ico img{width:64px;height:64px;display:block;border-radius:14px}
+.brand-txt{display:table-cell;vertical-align:middle;padding-right:14px}.brand-txt b{display:block;font-size:29px;color:#0D3B36;line-height:1.25}.brand-txt small{display:block;font-size:14px;color:#5B6966;margin-top:2px}
+h1{font-size:45px;line-height:1.34;margin:0 0 14px;color:#13201E;font-weight:700}.lead{font-size:19px;line-height:1.85;color:#384845;margin:0}
+.meta{margin-top:20px;font-size:15px;color:#384845;line-height:1.85}.meta b{color:#0D3B36;font-size:20px;display:block;margin-bottom:4px}
+.addr{margin-top:10px;font-size:13.5px;color:#5B6966;line-height:1.7}
+.aio-unit{width:490px;border-radius:16px;overflow:hidden;background:#0D3631;border:1px solid #1E544C;padding:10px 10px 0;color:#EAF2EF}
+.cam{text-align:center;padding-bottom:7px;line-height:0}.cam i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#041210;border:1px solid #4A8B7C}
+.screen{border-radius:9px;overflow:hidden;background:#061917;border:1px solid #1C4942}
+.bar{padding:8px 12px;font-size:13px;color:#B5CFC8;border-bottom:1px solid #163B35;overflow:hidden}.bar-r{float:right}.bar-l{float:left;color:#7FDCC0;font-weight:700}
+.led{display:inline-block;width:8px;height:8px;border-radius:50%;background:#6FD3B4;margin-left:7px;vertical-align:middle}.bar b{color:#fff}
+.vp{position:relative;height:216px;background:#051714}.vp svg{display:block;width:100%;height:216px}
+.tag{position:absolute;top:10px;font-size:11.5px;padding:3px 9px;border-radius:6px;font-weight:700;border:1px solid transparent}
+.t1{right:10px;color:#F6B36B;border-color:#9C5C20;background:#221306}.t2{left:10px;color:#7FDCC0;border-color:#266A5A;background:#08241F}
+.chin{height:22px;margin:0 -10px;background:#092420;border-top:1px solid #163B35;text-align:center;line-height:22px}.chin span{display:inline-block;width:28px;height:3px;border-radius:3px;background:#3A5C56;vertical-align:middle}
+.stand{width:340px;height:40px;display:block;margin:0 auto}
+.dock{width:490px;margin-top:6px;border-radius:12px;background:#FCFCFA;border:1px solid #D3DBD6;padding:10px 14px}
+.mtbl{display:table;width:100%;border-bottom:1px solid #E3E8E5;padding-bottom:8px;margin-bottom:7px}.mcell{display:table-cell;width:33.3%;font-size:13px}.mcell b{display:block;font-weight:500;color:#5B6966;font-size:12px}
+.ok{color:#1D8A6B;font-weight:700}.res{margin:0;font-size:12.5px;color:#384845;line-height:1.6}.res b{color:#0D3B36}
+</style></head><body>
+<div class="layout"><div class="col-copy"><div class="brand-tbl"><div class="brand-ico"><img src="../assets/img/logo.svg" alt=""></div>
+<div class="brand-txt"><b>مانیتور بزرگمهر</b><small>بیش از ۲۵ سال تجربه؛ از CRT تا نمایشگرهای امروزی</small></div></div>
+<h1>اول عیب را پیدا می‌کنیم، بعد هزینه را می‌گوییم</h1><p class="lead">عیب‌یابی دقیق، تعمیر برد به‌جای تعویض آن و تحویل پس از تست کامل؛ پذیرش از تهران و شهرستان (چاپار، ماهکس و تیپاکس).</p>
+<div class="meta"><b>۰۲۱۸۸۸۳۱۵۴۲</b>شنبه تا چهارشنبه ۹:۳۰ تا ۱۹:۰۰، پنجشنبه ۹:۳۰ تا ۱۵:۳۰</div><div class="addr">تهران، خیابان ایرانشهر شمالی، کوچهٔ دهقانی‌نیا (خسرو سابق)، ساختمان خسرو، طبقهٔ دوم، واحد ۶</div></div>
+<div class="col-art"><div class="aio-unit"><div class="cam"><i></i></div><div class="screen"><div class="bar"><span class="bar-r"><span class="led"></span><b>آزمون تصویر مانیتور و آل‌این‌وان</b></span><span class="bar-l">تست کامل</span></div>
+<div class="vp"><svg viewBox="0 0 468 216" xmlns="http://www.w3.org/2000/svg">
+<rect x="234" y="0" width="234" height="216" fill="#05110F"/><rect x="234" y="42" width="166" height="120" rx="8" fill="#0B1F1C" stroke="#1E3833"/><rect x="316" y="0" width="2.4" height="216" fill="#E8892B"/><rect x="322" y="0" width="1" height="216" fill="#A66628"/><rect x="234" y="112" width="234" height="4" fill="#2B1C0D"/>
+<rect x="0" y="0" width="234" height="216" fill="#0C342E"/><rect x="64" y="42" width="170" height="120" rx="8" fill="#0A2A25" stroke="#2D7466"/><circle cx="132" cy="98" r="34" fill="none" stroke="#2D7466" stroke-width="1.2"/><circle cx="132" cy="98" r="23" fill="#0D3B36" stroke="#7FDCC0" stroke-width="1.6"/><path d="M122.5 98.5l6.5 6.5 13.5-14" fill="none" stroke="#7FDCC0" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="64" y="178" width="48" height="10" rx="3" fill="#EAF2EF"/><rect x="120" y="178" width="48" height="10" rx="3" fill="#7FDCC0"/><rect x="176" y="178" width="48" height="10" rx="3" fill="#2A9D8F"/>
+<line x1="234" y1="0" x2="234" y2="216" stroke="#B7D2CB" stroke-width="1.5"/><circle cx="234" cy="108" r="14" fill="#0D3B36" stroke="#CFE3DE" stroke-width="1.5"/><path d="M229.5 104.5l-3.5 3.5 3.5 3.5M238.5 104.5l3.5 3.5-3.5 3.5" fill="none" stroke="#EAF2EF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg><span class="tag t1">قبل از تعمیر</span><span class="tag t2">پس از تعمیر</span></div></div><div class="chin"><span></span></div></div>
+<svg class="stand" viewBox="0 0 360 40" xmlns="http://www.w3.org/2000/svg"><ellipse cx="180" cy="36" rx="112" ry="3.5" fill="#CAD4CF"/><path d="M156 0h48l8 30h-64z" fill="#9EB0AA"/><rect x="104" y="29" width="152" height="7" rx="3.5" fill="#C4CECA"/></svg>
+<div class="dock"><div class="mtbl"><div class="mcell"><b>ورودی تصویر</b><span class="ok">● سالم</span></div><div class="mcell"><b>برد تغذیه</b><span class="ok">● تعمیر شد</span></div><div class="mcell"><b>بک‌لایت و پنل</b><span class="ok">● تست کامل</span></div></div>
+<p class="res"><b>اول عیب‌یابی دقیق، بعد اعلام هزینه.</b> تحویل دستگاه پس از تست کامل زیر بار.</p></div></div></div></body></html>

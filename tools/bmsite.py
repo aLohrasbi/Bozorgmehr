@@ -13,8 +13,13 @@ TEL_MOBILE = "+989127180471"
 TEL_FA = "۰۲۱۸۸۸۳۱۵۴۲"
 MOBILE_FA = "۰۹۱۲۷۱۸۰۴۷۱"
 ADDRESS = "تهران، خیابان ایرانشهر شمالی، کوچهٔ دهقانی‌نیا (خسرو سابق)، ساختمان خسرو، طبقهٔ دوم، واحد ۶"
-ADDRESS_SHORT = "خیابان ایرانشهر شمالی، کوچه دهقانی‌نیا، ساختمان خسرو، طبقه دوم، واحد ۶"
-HOURS = "شنبه تا پنجشنبه، ۹:۳۰ تا ۱۹:۰۰"
+ADDRESS_SHORT = "خیابان ایرانشهر شمالی، کوچهٔ دهقانی‌نیا (خسرو سابق)، ساختمان خسرو، طبقهٔ دوم، واحد ۶"
+HOURS = "شنبه تا چهارشنبه ۹:۳۰ تا ۱۹:۰۰، پنجشنبه ۹:۳۰ تا ۱۵:۳۰"
+HOURS_HTML = "شنبه تا چهارشنبه ۹:۳۰ تا ۱۹:۰۰<br>پنجشنبه ۹:۳۰ تا ۱۵:۳۰"
+ADDR_HOURS_HTML = ADDRESS + "<br>" + HOURS
+WA_URL = "https://wa.me/989127180471"
+BALE_ID = "esii00"
+BALE_URL = "https://ble.ir/esii00"
 NESHAN = "https://neshan.org/maps/places/c97fe078cb1e107a9df9c5d19be5f18d"
 GOOGLE_MAP = ("https://www.google.com/maps/place/Bozorgmehr+Monitor/@35.7267379,51.400878,14z/data=!4m6!3m5"
               "!1s0x3f8e010c1f3682c1:0x3836e4f81ba90940!8m2!3d35.7124787!4d51.4187549!16s%2Fg%2F11rgpsgg6b"
@@ -41,6 +46,7 @@ def _svg(inner, extra=""):
 MONITOR = '<rect x="3" y="4.5" width="18" height="12.5" rx="2.2"/><path d="M12 17v3.2M8.5 20.2h7"/>'
 LAPTOP = '<rect x="5" y="4.5" width="14" height="10" rx="1.8"/><path d="M2.8 18.2h18.4"/>'
 PRINTER = '<path d="M7 8.5V4.2h10v4.3"/><rect x="3.6" y="8.5" width="16.8" height="7.6" rx="1.8"/><path d="M7 13.6h10v6.2H7z"/>'
+AIO = '<rect x="2.6" y="4" width="18.8" height="13.2" rx="2.2"/><path d="M2.6 14.4h18.8"/><circle cx="12" cy="6.2" r=".7" fill="currentColor" stroke="none"/><path d="M12 17.2v3M8.2 20.2h7.6"/>'
 TV = '<rect x="3" y="5.5" width="18" height="12.5" rx="2.2"/><path d="M8 21h8"/>'
 
 # badge glyphs (drawn inside the badge circle at 17.6,17.6)
@@ -70,6 +76,7 @@ ICONS = {
     "monitor": _svg(MONITOR),
     "laptop": _svg(LAPTOP),
     "printer": _svg(PRINTER),
+    "aio": _svg(AIO),
     "tv": _svg(TV),
     "pc": _svg('<rect x="6.5" y="3" width="11" height="18" rx="1.9"/><path d="M9.5 6.6h5M9.5 9.6h5"/>'
                '<path d="M13.7 17.4h.01"/>'),
@@ -85,6 +92,8 @@ ICONS = {
     "pr_jam": _svg(_sym(PRINTER, "paper")),
     "pr_lines": _svg(_sym(PRINTER, "lines")),
     "tv_sound": _svg(_sym(TV, "sound")),
+    "aio_off": _svg(_sym(AIO, "power")),
+    "aio_heat": _svg(_sym(AIO, "heat")),
     "tv_power": _svg(_sym(TV, "zap")),
     "phone": _svg('<path d="M6.6 3h3l1.5 4-2 1.5a12 12 0 0 0 6.4 6.4l1.5-2 4 1.5v3A2.6 2.6 0 0 1 18 20 15 15 0 0 1 4 6a2.6 2.6 0 0 1 2.6-3Z"/>'),
     "pin": _svg('<path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/>'),
@@ -118,10 +127,9 @@ ICONS = {
     "tag": _svg('<path d="M3.6 12.4 12 20.8l8.4-8.4V4h-8.4z"/><circle cx="16.2" cy="7.8" r="1.4"/>'),
     "info": _svg('<circle cx="12" cy="12" r="8.5"/><path d="M12 8v.01M12 11.5V16"/>'),
     "alert": _svg('<path d="M12 4 2.8 19.5h18.4L12 4Z"/><path d="M12 10v4.5M12 17.3v.01"/>'),
-    "wa": _svg('<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><path d="M8.6 9.2h.01M12 9.2h.01M15.4 9.2h.01"/>', ' stroke-width="1.9"'),
+    "wa": _svg('<path d="M3.6 20.2 4.64 15.75A8.5 8.5 0 1 1 8.01 19.01Z"/><path d="M9.4 8.2h1.3l.7 2-.9.8a5.4 5.4 0 0 0 2.5 2.5l.8-.9 2 .7v1.3a1.3 1.3 0 0 1-1.3 1.3A6.8 6.8 0 0 1 8.1 9.5a1.3 1.3 0 0 1 1.3-1.3Z"/>'),
     "tg": _svg('<path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/>', ' stroke-width="1.9"'),
-    "bale": _svg('<path d="M14 9a2 2 0 0 1-2 2H6l-4 4V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2z"/>'
-                 '<path d="M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1"/>', ' stroke-width="1.9"'),
+    "bale": _svg('<path d="M12 3.5a8.5 8.5 0 0 1 8.5 8.5c0 4.7-3.8 8.5-8.5 8.5a8.4 8.4 0 0 1-3.8-.9L4 20.5l1.1-4A8.5 8.5 0 0 1 12 3.5Z"/><path d="m8.4 12.2 2.4 2.4 4.9-5.1" stroke-width="2.1"/>'),
 }
 
 
@@ -133,41 +141,133 @@ def icon(name):
 # Bench readout (homepage hero). Final state is in the markup; main.css + the
 # inline `fx` class only sequence it once on load.
 # ----------------------------------------------------------------------------
-TRACE_GOOD = ("M24 118H70c8 0 8-62 16-62s8 62 16 62H124c8 0 8-62 16-62s8 62 16 62H178c8 0 8-62 16-62s8 62 16 62"
-              "H232c8 0 8-62 16-62s8 62 16 62H270")
-TRACE_BAD = "M270 118h30c6 0 6-10 12-10s6 10 12 10h142"
-
-
 def bench(base):
     return f'''
       <div class="hero__art">
-        <div class="bench" role="img" aria-label="نمای میز تست مرکز: ورودی تصویر و برد تغذیه سالم‌اند، عیب از بک‌لایت است">
-          <div class="bench__top">
-            <span class="bench__led" aria-hidden="true"></span>
-            <span class="bench__name">میز تست: مانیتور</span>
-            <span class="bench__state"><span class="bench__state--a">در حال بررسی</span><span class="bench__state--b">عیب پیدا شد</span></span>
+        <div class="aio-bench" data-aio-bench style="--pos:52%">
+          <div class="aio-unit">
+            <div class="aio-cam" aria-hidden="true"><i></i></div>
+            <div class="aio-screen">
+              <div class="aio-bar">
+                <span class="bench__led" aria-hidden="true"></span>
+                <span class="bench__name">آزمون تصویر مانیتور و آل‌این‌وان</span>
+                <span class="bench__state"><span class="bench__state--a">در حال تست</span><span class="bench__state--b">تست کامل</span></span>
+              </div>
+              <div class="aio-viewport" data-aio-vp role="slider" tabindex="0" aria-label="مقایسهٔ تصویر نمایشگر قبل و پس از تعمیر — برای مقایسه بکشید" aria-valuemin="8" aria-valuemax="92" aria-valuenow="52">
+                <div class="aio-layer aio-layer--before" aria-hidden="true">
+                  <svg viewBox="0 0 460 220" preserveAspectRatio="xMidYMid slice">
+                    <defs>
+                      <linearGradient id="bgFault" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0" stop-color="#071916"/>
+                        <stop offset=".6" stop-color="#040E0D"/>
+                        <stop offset="1" stop-color="#020605"/>
+                      </linearGradient>
+                      <pattern id="gridDim" width="22" height="22" patternUnits="userSpaceOnUse">
+                        <path d="M22 0H0v22" fill="none" stroke="#ffffff" stroke-opacity=".035" stroke-width="1"/>
+                      </pattern>
+                      <radialGradient id="dimShadow" cx="78%" cy="22%" r="72%">
+                        <stop offset="0" stop-color="#000000" stop-opacity=".78"/>
+                        <stop offset="1" stop-color="#000000" stop-opacity="0"/>
+                      </radialGradient>
+                      <linearGradient id="faultGlow" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0" stop-color="#E8892B" stop-opacity=".2"/>
+                        <stop offset=".5" stop-color="#F6B36B" stop-opacity=".95"/>
+                        <stop offset="1" stop-color="#E8892B" stop-opacity=".25"/>
+                      </linearGradient>
+                    </defs>
+                    <rect width="460" height="220" fill="url(#bgFault)"/>
+                    <rect width="460" height="220" fill="url(#gridDim)"/>
+                    <rect x="64" y="42" width="332" height="122" rx="10" fill="#0B1F1C" fill-opacity=".5" stroke="#ffffff" stroke-opacity=".08"/>
+                    <rect x="84" y="58" width="128" height="8" rx="4" fill="#ffffff" fill-opacity=".12"/>
+                    <rect x="84" y="76" width="246" height="6" rx="3" fill="#ffffff" fill-opacity=".07"/>
+                    <rect x="84" y="90" width="208" height="6" rx="3" fill="#ffffff" fill-opacity=".07"/>
+                    <rect x="84" y="108" width="292" height="38" rx="6" fill="#061210" stroke="#ffffff" stroke-opacity=".06"/>
+                    <rect width="460" height="220" fill="url(#dimShadow)"/>
+                    <g class="aio-flicker">
+                      <rect x="312" y="0" width="2.5" height="220" fill="url(#faultGlow)"/>
+                      <rect x="318" y="0" width="1.1" height="220" fill="#F6B36B" fill-opacity=".5"/>
+                      <rect x="307" y="0" width="16" height="220" fill="#E8892B" fill-opacity=".09"/>
+                      <rect x="148" y="0" width="1.4" height="220" fill="#E8892B" fill-opacity=".45"/>
+                      <rect x="0" y="114" width="460" height="4" fill="#E8892B" fill-opacity=".14"/>
+                    </g>
+                    <rect class="aio-glitch" x="0" y="-18" width="460" height="14" fill="#E8892B" fill-opacity=".10"/>
+                  </svg>
+                </div>
+
+                <div class="aio-layer aio-layer--after" aria-hidden="true">
+                  <svg viewBox="0 0 460 220" preserveAspectRatio="xMidYMid slice">
+                    <defs>
+                      <linearGradient id="bgClean" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0" stop-color="#11463E"/>
+                        <stop offset=".55" stop-color="#0B302B"/>
+                        <stop offset="1" stop-color="#07211D"/>
+                      </linearGradient>
+                      <pattern id="gridOk" width="22" height="22" patternUnits="userSpaceOnUse">
+                        <path d="M22 0H0v22" fill="none" stroke="#7FDCC0" stroke-opacity=".09" stroke-width="1"/>
+                      </pattern>
+                    </defs>
+                    <rect width="460" height="220" fill="url(#bgClean)"/>
+                    <rect width="460" height="220" fill="url(#gridOk)"/>
+                    <rect x="64" y="42" width="332" height="122" rx="10" fill="#0A2A25" fill-opacity=".72" stroke="#7FDCC0" stroke-opacity=".35"/>
+                    <circle cx="132" cy="98" r="34" fill="none" stroke="#7FDCC0" stroke-opacity=".28" stroke-width="1.2"/>
+                    <circle cx="132" cy="98" r="23" fill="#0D3B36" stroke="#7FDCC0" stroke-opacity=".75" stroke-width="1.6"/>
+                    <path class="aio-check" d="M122.5 98.5l6.5 6.5 13.5-14" pathLength="1" fill="none" stroke="#7FDCC0" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+                    <rect x="192" y="64" width="132" height="8" rx="4" fill="#EAF2EF" fill-opacity=".9"/>
+                    <rect x="192" y="82" width="176" height="6" rx="3" fill="#7FDCC0" fill-opacity=".6"/>
+                    <rect x="192" y="96" width="150" height="6" rx="3" fill="#7FDCC0" fill-opacity=".42"/>
+                    <rect x="192" y="114" width="180" height="32" rx="6" fill="#061D1A" stroke="#7FDCC0" stroke-opacity=".25"/>
+                    <path class="aio-sine" d="M210 130 C226 114, 242 114, 258 130 S290 146, 306 130 S338 114, 354 130" pathLength="1" fill="none" stroke="#E8892B" stroke-width="2.4" stroke-linecap="round"/>
+                    <g>
+                      <rect x="64" y="180" width="48" height="10" rx="3" fill="#EAF2EF"/>
+                      <rect x="120" y="180" width="48" height="10" rx="3" fill="#7FDCC0"/>
+                      <rect x="176" y="180" width="48" height="10" rx="3" fill="#2A9D8F"/>
+                      <rect x="232" y="180" width="48" height="10" rx="3" fill="#E8892B"/>
+                      <rect x="288" y="180" width="48" height="10" rx="3" fill="#5D8C84"/>
+                      <rect x="344" y="180" width="52" height="10" rx="3" fill="#1D4A43"/>
+                    </g>
+                  </svg>
+                </div>
+
+                <div class="aio-divider" aria-hidden="true">
+                  <span class="aio-knob">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m9 8-4 4 4 4M15 8l4 4-4 4"/></svg>
+                  </span>
+                </div>
+
+                <span class="bench__tag bench__tag--before">قبل از تعمیر</span>
+                <span class="bench__tag bench__tag--after">پس از تعمیر</span>
+              </div>
+            </div>
+            <div class="aio-chin" aria-hidden="true">
+              <span class="aio-chin__mark"></span>
+              <span class="aio-chin__led"></span>
+            </div>
           </div>
-          <div class="bench__screen">
-            <svg viewBox="0 0 480 236" preserveAspectRatio="none" aria-hidden="true">
-              <defs>
-                <pattern id="bg" width="24" height="24" patternUnits="userSpaceOnUse">
-                  <path d="M24 0H0v24" fill="none" stroke="#ffffff" stroke-opacity=".07" stroke-width="1"/>
-                </pattern>
-              </defs>
-              <rect width="480" height="236" fill="url(#bg)"/>
-              <path d="M16 118h448" stroke="#ffffff" stroke-opacity=".16" stroke-width="1"/>
-              <path class="bench__trace" d="{TRACE_GOOD}" pathLength="1" fill="none" stroke="#7FDCC0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-              <path class="bench__trace bench__trace--bad" d="{TRACE_BAD}" pathLength="1" fill="none" stroke="#F6B36B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-            <span class="bench__tag bench__tag--tr">خروجی درایور بک‌لایت</span>
-            <span class="bench__tag bench__tag--bad">قطع خروجی</span>
+          <svg class="aio-stand" viewBox="0 0 360 44" aria-hidden="true">
+            <defs>
+              <linearGradient id="standMetal" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#8FA19C"/>
+                <stop offset="1" stop-color="#C8D2CE"/>
+              </linearGradient>
+              <linearGradient id="baseMetal" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#9EB0AA"/>
+                <stop offset=".5" stop-color="#D7DFDC"/>
+                <stop offset="1" stop-color="#9EB0AA"/>
+              </linearGradient>
+            </defs>
+            <ellipse cx="180" cy="40" rx="112" ry="3.5" fill="#0D3B36" fill-opacity=".14"/>
+            <path d="M156 0h48l8 33h-64z" fill="url(#standMetal)"/>
+            <rect x="104" y="32" width="152" height="7" rx="3.5" fill="url(#baseMetal)"/>
+            <line x1="112" y1="33.5" x2="248" y2="33.5" stroke="#ffffff" stroke-opacity=".55" stroke-width="1"/>
+          </svg>
+          <div class="bench__dock">
+            <ul class="bench__metrics">
+              <li class="bench__metric"><b>ورودی تصویر</b><span class="bench__val bench__val--ok"><i class="bench__dot"></i>سالم</span></li>
+              <li class="bench__metric"><b>برد تغذیه</b><span class="bench__val bench__val--ok"><i class="bench__dot"></i>تعمیر شد</span></li>
+              <li class="bench__metric"><b>بک‌لایت و پنل</b><span class="bench__val bench__val--ok"><i class="bench__dot"></i>تست کامل</span></li>
+            </ul>
+            <p class="bench__res"><b>اول عیب‌یابی دقیق، بعد اعلام هزینه.</b> تحویل دستگاه پس از تست کامل زیر بار.</p>
           </div>
-          <ul class="bench__rows">
-            <li class="bench__row"><b>ورودی تصویر</b><span class="bench__val bench__val--ok"><i class="bench__dot"></i>سالم</span></li>
-            <li class="bench__row"><b>برد تغذیه</b><span class="bench__val bench__val--ok"><i class="bench__dot"></i>سالم</span></li>
-            <li class="bench__row"><b>نوارهای بک‌لایت</b><span class="bench__val bench__val--bad"><i class="bench__dot"></i>عیب</span></li>
-          </ul>
-          <p class="bench__res"><b>عیب از بک‌لایت است، نه پنل.</b> هزینهٔ تعمیر پیش از شروع کار اعلام می‌شود.</p>
         </div>
       </div>'''
 
@@ -215,7 +315,7 @@ def cut_monitor(on=()):
 def cut_laptop(on=()):
     o = lambda n: " p--on" if n in on else ""
     return f'''
-<svg viewBox="0 0 480 320" role="img" aria-label="نمای فنی لپ‌تاپ: مادربرد، صفحه و کابل، خنک‌کاری، باطری و داک شارژ">
+<svg viewBox="0 0 480 320" role="img" aria-label="نمای فنی لپ‌تاپ: مادربرد، صفحه و کابل، سرویس دوره‌ای و فن، باطری و داک شارژ">
   <rect class="p{o(2)}" x="116" y="18" width="248" height="134" rx="8"/>
   <rect class="p p--thin{o(2)}" x="126" y="28" width="228" height="110" rx="3"/>
   <path class="p p--thin{o(2)}" d="M352 146v34" fill="none" stroke-dasharray="4 5"/>
@@ -335,7 +435,50 @@ def cut_pc(on=()):
 </svg>'''
 
 
-CUTS = {"monitor": cut_monitor, "laptop": cut_laptop, "printer": cut_printer, "tv": cut_tv, "pc": cut_pc}
+
+
+def cut_aio(on=()):
+    o = lambda n: " p--on" if n in on else ""
+    return f'''
+<svg viewBox="0 0 480 320" role="img" aria-label="نمای فنی آل‌این‌وان: برد تغذیه، مادربرد، سرویس دوره‌ای و SSD/رم، بک‌لایت و پنل">
+  <rect class="p{o(4)}" x="56" y="18" width="368" height="236" rx="14"/>
+  <circle class="p p--thin" cx="240" cy="28" r="3" fill="none"/>
+  <rect class="p p--thin{o(4)}" x="72" y="38" width="336" height="174" rx="4"/>
+  <g class="p p--thin{o(4)}" fill="none">
+    <rect x="84" y="44" width="312" height="7" rx="2"/>
+    <path d="M92 47.5h296" stroke-dasharray="3 7" stroke-width="3"/>
+  </g>
+  <g class="p{o(3)}">
+    <rect x="84" y="64" width="136" height="74" rx="5"/>
+    <circle class="p--thin" cx="118" cy="101" r="22" fill="none"/>
+    <circle class="p--thin" cx="118" cy="101" r="5" fill="none"/>
+    <path class="p--thin" d="M121 96l12-10M123 104l14 2M115 106l-2 14M113 98l-12-7" fill="none"/>
+    <rect class="p--thin" x="150" y="74" width="58" height="14" rx="2" fill="none"/>
+    <rect class="p--thin" x="150" y="96" width="58" height="32" rx="2" fill="none"/>
+  </g>
+  <g class="p{o(2)}">
+    <rect x="234" y="64" width="162" height="82" rx="5"/>
+    <rect class="p--thin" x="250" y="76" width="34" height="28" rx="3" fill="none"/>
+    <rect class="p--thin" x="294" y="76" width="24" height="28" rx="3" fill="none"/>
+    <path class="p--thin" d="M328 80h56M328 90h56M328 100h56M250 116h134M250 128h96" fill="none"/>
+  </g>
+  <g class="p{o(1)}">
+    <rect x="84" y="152" width="150" height="48" rx="5"/>
+    <rect class="p--thin" x="96" y="164" width="24" height="24" rx="2" fill="none"/>
+    <circle class="p--thin" cx="138" cy="176" r="9" fill="none"/>
+    <path class="p--thin" d="M158 168h64M158 178h64M158 188h42" fill="none"/>
+  </g>
+  <g class="p p--thin">
+    <rect x="248" y="160" width="148" height="40" rx="4" fill="none"/>
+    <path d="M262 174h120M262 186h88" fill="none"/>
+  </g>
+  <line class="p--thin" x1="60" y1="224" x2="420" y2="224"/>
+  <path class="p" d="M224 254h32l6 24h-44z"/>
+  <rect class="p" x="156" y="278" width="168" height="12" rx="6"/>
+  {_m(1, 98, 166, 1 in on)}{_m(2, 382, 78, 2 in on)}{_m(3, 98, 78, 3 in on)}{_m(4, 388, 48, 4 in on)}
+</svg>'''
+
+CUTS = {"monitor": cut_monitor, "laptop": cut_laptop, "aio": cut_aio, "tv": cut_tv, "printer": cut_printer, "pc": cut_pc}
 
 LEGEND = {
     "monitor": [("برد تغذیه و درایور", "/monitor-repair/power-board/"),
@@ -344,13 +487,17 @@ LEGEND = {
                 ("پنل", "/monitor-repair/panel-replacement/")],
     "laptop": [("مادربرد و مدار شارژ", "/laptop-repair/motherboard/"),
                ("صفحه و کابل آن", "/laptop-repair/screen-replacement/"),
-               ("خنک‌کاری و فن", "/laptop-repair/"),
+               ("سرویس دوره‌ای و فن", "/laptop-repair/"),
                ("باطری", "/laptop-repair/battery-replacement/"),
                ("داک شارژ", "/laptop-repair/motherboard/")],
     "printer": [("کارتریج و درام", "/printer-repair/laser/"),
                 ("غلتک‌های کشندهٔ کاغذ", "/printer-repair/laser/"),
                 ("فیوزر (واحد حرارتی)", "/printer-repair/laser/"),
                 ("مسیر کاغذ و سنسورها", "/printer-repair/")],
+    "aio": [("برد تغذیه و آداپتور", "/all-in-one-repair/"),
+            ("مادربرد و پردازنده", "/all-in-one-repair/"),
+            ("سرویس دوره‌ای و ارتقا (SSD و رم)", "/all-in-one-repair/"),
+            ("بک‌لایت و پنل", "/all-in-one-repair/")],
     "tv": [("نوارهای LED (بک‌لایت)", "/tv-repair/backlight/"),
            ("برد تغذیه و درایور", "/tv-repair/board/"),
            ("مادربرد", "/tv-repair/board/"),
@@ -440,12 +587,12 @@ NAV = [("index.html", "خانه", "home"), ("shop/index.html", "فروشگاه",
        ("contact/index.html", "تماس و آدرس", "contact")]
 NAV_MOBILE = [("index.html", "خانه", "home"), ("services/index.html", "همهٔ خدمات", "services"),
               ("monitor-repair/index.html", "تعمیر مانیتور", "monitor"), ("laptop-repair/index.html", "تعمیر لپ‌تاپ", "laptop"),
-              ("printer-repair/index.html", "تعمیر پرینتر", "printer"), ("tv-repair/index.html", "تعمیر تلویزیون", "tv"),
-              ("computer-repair/index.html", "تعمیر کامپیوتر", "pc"), ("shop/index.html", "فروشگاه", "shop"),
-              ("blog/index.html", "مقالات", "blog"), ("about/index.html", "درباره ما", "about"),
-              ("contact/index.html", "تماس و آدرس", "contact")]
+              ("all-in-one-repair/index.html", "تعمیر آل‌این‌وان", "aio"), ("tv-repair/index.html", "تعمیر تلویزیون", "tv"),
+              ("computer-repair/index.html", "تعمیر کامپیوتر", "pc"), ("printer-repair/index.html", "تعمیر پرینتر", "printer"),
+              ("shop/index.html", "فروشگاه", "shop"), ("blog/index.html", "مقالات", "blog"),
+              ("about/index.html", "درباره ما", "about"), ("contact/index.html", "تماس و آدرس", "contact")]
 
-FX_SCRIPT = '<script>if(!matchMedia("(prefers-reduced-motion:reduce)").matches)document.documentElement.classList.add("fx")</script>'
+FX_SCRIPT = '<script>(function(){var r=document.documentElement,m="system";try{var s=localStorage.getItem("bm-theme-mode");if(s==="light"||s==="dark")m=s}catch(e){}r.setAttribute("data-theme-mode",m);var dk=m==="dark"||(m==="system"&&matchMedia&&matchMedia("(prefers-color-scheme:dark)").matches);if(dk)r.setAttribute("data-theme","dark");if(!matchMedia||!matchMedia("(prefers-reduced-motion:reduce)").matches)r.classList.add("fx")})()</script>'
 
 
 def head(base, title, desc, kw="", canonical="", og_type="website", og_title="", og_desc="",
@@ -462,6 +609,7 @@ def head(base, title, desc, kw="", canonical="", og_type="website", og_title="",
 <title>{title}</title>
 <meta name="description" content="{desc}">
 <meta name="keywords" content="{kw}">
+<meta name="author" content="مانیتور بزرگمهر">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <link rel="canonical" href="{canonical}">
 <link rel="alternate" hreflang="fa-IR" href="{canonical}">
@@ -474,10 +622,15 @@ def head(base, title, desc, kw="", canonical="", og_type="website", og_title="",
 <meta property="og:description" content="{og_desc or desc}">
 <meta property="og:url" content="{canonical}">
 <meta property="og:image" content="{DOMAIN}/assets/img/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{og_title or title}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{og_title or title}">
 <meta name="twitter:description" content="{og_desc or desc}">
 <meta name="twitter:image" content="{DOMAIN}/assets/img/og-cover.png">
+<meta name="geo.region" content="IR-07">
+<meta name="geo.placename" content="تهران، ایرانشهر شمالی">
 <meta name="theme-color" content="#0D3B36">
 <link rel="icon" href="{base}assets/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{base}assets/img/apple-touch-icon.png">
@@ -495,27 +648,34 @@ def head(base, title, desc, kw="", canonical="", og_type="website", og_title="",
 def header(base, active=None):
     def cur(key):
         return ' aria-current="page"' if key == active else ""
-    nav = "\n".join(f'      <a href="{base}{h}"{cur(k)}>{t}</a>' for h, t, k in NAV)
+    nav = "\n".join(f'        <a href="{base}{h}"{cur(k)}>{t}</a>' for h, t, k in NAV)
     mnav = "\n".join(f'    <a href="{base}{h}"{cur(k)}>{t}</a>' for h, t, k in NAV_MOBILE)
     return f'''
 <header class="header">
-  <div class="wrap header__in">
-    <a class="brand" href="{base}index.html" aria-label="مانیتور بزرگمهر، صفحه اصلی">
-      <img class="brand__mark" src="{base}assets/img/logo.svg" alt="" width="42" height="42">
-      <span class="brand__txt">
-        <span class="brand__name">مانیتور بزرگمهر</span>
-        <span class="brand__sub">تعمیرات مانیتور، لپ‌تاپ، پرینتر و تلویزیون</span>
-      </span>
-    </a>
-    <nav class="nav" aria-label="منوی اصلی">
-{nav}
-    </nav>
-    <div class="header__cta">
-      <a class="header__phone" href="tel:{TEL}" aria-label="تماس تلفنی با مانیتور بزرگمهر، شماره {TEL_FA}">
-        {icon("phone")}
-        {TEL_FA}
+  <div class="header__bar">
+    <div class="wrap header__in">
+      <a class="brand" href="{base}index.html" aria-label="مانیتور بزرگمهر، صفحه اصلی">
+        <img class="brand__mark" src="{base}assets/img/logo.svg" alt="" width="42" height="42">
+        <span class="brand__txt">
+          <span class="brand__name">مانیتور بزرگمهر</span>
+          <span class="brand__sub">تعمیرات مانیتور، لپ‌تاپ، آل‌این‌وان، تلویزیون و پرینتر</span>
+        </span>
       </a>
-      <button class="burger" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="باز کردن منوی سایت"><span></span></button>
+      <nav class="nav" aria-label="منوی اصلی">
+{nav}
+      </nav>
+      <div class="header__cta">
+        <a class="header__phone" href="tel:{TEL}" aria-label="تماس تلفنی با مانیتور بزرگمهر، شماره {TEL_FA}">
+          {icon("phone")}
+          {TEL_FA}
+        </a>
+      <button class="theme-btn" type="button" data-theme-toggle aria-label="پوسته: هماهنگ با سیستم" title="پوسته: هماهنگ با سیستم (کلیک برای تغییر)">
+        <svg class="theme-btn__auto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17Z" fill="currentColor" stroke="none"/></svg>
+        <svg class="theme-btn__moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z"/></svg>
+        <svg class="theme-btn__sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg>
+      </button>
+        <button class="burger" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="باز کردن منوی سایت"><span></span></button>
+      </div>
     </div>
   </div>
   <div class="mobile-nav" id="mobile-nav">
@@ -545,14 +705,15 @@ def footer(base):
               "".join(f'          <a href="{base}laptop-repair/{s}/index.html">{n}</a>\n' for s, n in [
                   ("asus", "ایسوس"), ("hp", "اچ‌پی"), ("dell", "دل"), ("lenovo", "لنوو"), ("acer", "ایسر"), ("msi", "ام‌اس‌آی")]) +
               '        </div>\n      </div>\n')
-    other = col("پرینتر، تلویزیون و کامپیوتر", [
-        ("printer-repair/index.html", "تعمیر پرینتر"),
-        ("printer-repair/laser/index.html", "پرینتر لیزری"),
-        ("printer-repair/inkjet/index.html", "پرینتر جوهرافشان"),
+    other = col("آل‌این‌وان، تلویزیون و پرینتر", [
+        ("all-in-one-repair/index.html", "تعمیر آل‌این‌وان"),
         ("tv-repair/index.html", "تعمیر تلویزیون"),
         ("tv-repair/backlight/index.html", "بک‌لایت تلویزیون"),
         ("tv-repair/board/index.html", "برد تلویزیون"),
-        ("computer-repair/index.html", "تعمیر کامپیوتر رومیزی")])
+        ("computer-repair/index.html", "تعمیر کامپیوتر رومیزی"),
+        ("printer-repair/index.html", "تعمیر پرینتر"),
+        ("printer-repair/laser/index.html", "پرینتر لیزری"),
+        ("printer-repair/inkjet/index.html", "پرینتر جوهرافشان")])
     quick = (f'      <div>\n        <h3>دسترسی و تماس</h3>\n        <ul>\n' +
              "".join(f'          <li><a href="{base}{h}">{t}</a></li>\n' for h, t in [
                  ("shop/index.html", "فروشگاه قطعات"), ("blog/index.html", "مقالات آموزشی"),
@@ -560,9 +721,14 @@ def footer(base):
                  ("sitemap.xml", "نقشهٔ سایت")]) +
              f'''        </ul>
         <div class="footer__nap" style="margin-top:14px">
-          <b>تهران</b>، ایرانشهر شمالی، ساختمان خسرو، طبقهٔ دوم، واحد ۶<br>
+          {ADDRESS}<br>
           <a class="ltr" href="tel:{TEL}">{TEL_FA}</a> و <a class="ltr" href="tel:{TEL_MOBILE}">{MOBILE_FA}</a><br>
-          {HOURS}
+          {HOURS_HTML}<br>
+          پذیرش سفارش از سراسر ایران با چاپار، ماهکس و تیپاکس
+          <div class="footer__msg">
+            <a class="msg-pill msg-pill--wa" href="{WA_URL}" target="_blank" rel="noopener">{icon("wa")}واتساپ</a>
+            <a class="msg-pill msg-pill--bale" href="{BALE_URL}" target="_blank" rel="noopener">{icon("bale")}بله ({BALE_ID})</a>
+          </div>
         </div>
       </div>
 ''')
@@ -575,18 +741,19 @@ def footer(base):
           <img class="brand__mark" src="{base}assets/img/logo.svg" alt="" width="42" height="42" loading="lazy">
           <span class="brand__txt"><span class="brand__name">مانیتور بزرگمهر</span><span class="brand__sub">تعمیرات تخصصی سخت‌افزار</span></span>
         </a>
-        <p>مرکز تعمیر مانیتور، لپ‌تاپ، پرینتر و تلویزیون در خیابان ایرانشهر شمالی تهران. عیب‌یابی پیش از تعمیر و اعلام هزینهٔ شفاف.</p>
+        <p>بیش از ۲۵ سال تجربه در تعمیر نمایشگر و سخت‌افزار؛ از CRT تا نمایشگرهای امروزی. تهران، ایرانشهر شمالی (نزدیک مترو مریم مقدس) و پذیرش از سراسر ایران با چاپار، ماهکس و تیپاکس.</p>
         <div class="tag-row">
-          <a href="{base}monitor-repair/index.html">تعمیر مانیتور تهران</a>
+          <a href="{base}monitor-repair/index.html">تعمیر مانیتور</a>
           <a href="{base}laptop-repair/index.html">تعمیر لپ‌تاپ</a>
-          <a href="{base}printer-repair/index.html">تعمیر پرینتر</a>
+          <a href="{base}all-in-one-repair/index.html">تعمیر آل‌این‌وان</a>
           <a href="{base}tv-repair/index.html">تعمیر تلویزیون</a>
+          <a href="{base}printer-repair/index.html">تعمیر پرینتر</a>
         </div>
       </div>
 {monitor}{laptop}{other}{quick}    </div>
     <div class="footer__bottom">
       <span>© <span data-year>۱۴۰۵</span> مانیتور بزرگمهر، تمام حقوق محفوظ است.</span>
-      <span>تعمیرات مانیتور، لپ‌تاپ، پرینتر و تلویزیون در تهران</span>
+      <span>تعمیرات مانیتور، لپ‌تاپ، آل‌این‌وان، تلویزیون و پرینتر — بیش از ۲۵ سال تجربه</span>
     </div>
   </div>
 </footer>'''
@@ -623,7 +790,7 @@ PLACE = {"@type": "Place", "name": "مرکز مانیتور بزرگمهر",
 def ld_service(base, name, service_type, desc, url_path):
     return {"@type": "Service", "@id": DOMAIN + "/" + url_path + "#service", "name": name,
             "serviceType": service_type, "url": DOMAIN + "/" + url_path, "description": desc,
-            "provider": {"@id": BUSINESS_ID}, "areaServed": [{"@type": "City", "name": "تهران"}],
+            "provider": {"@id": BUSINESS_ID}, "areaServed": [{"@type": "Country", "name": "ایران"}, {"@type": "City", "name": "تهران"}],
             "availableChannel": {"@type": "ServiceChannel", "serviceLocation": PLACE,
                                  "servicePhone": {"@type": "ContactPoint", "telephone": "+98-21-88831542",
                                                   "contactType": "customer service"}}}
@@ -632,7 +799,7 @@ def ld_service(base, name, service_type, desc, url_path):
 def ld_breadcrumb(items):
     return {"@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": i + 1, "name": n,
-         **({} if i == len(items) - 1 else {"item": DOMAIN + h})}
+         **({} if i == len(items) - 1 else {"item": DOMAIN + "/" + h.lstrip("/")})}
         for i, (n, h) in enumerate(items)]}
 
 
@@ -666,8 +833,8 @@ def related(base, title="خدمات تخصصی مرکز"):
 {col("تعمیر مانیتور", [("تعمیر مانیتور", "monitor-repair/index.html"), ("تعمیر بک‌لایت مانیتور", "monitor-repair/backlight/index.html"), ("تعمیر برد تغذیه مانیتور", "monitor-repair/power-board/index.html"), ("تعویض پنل مانیتور", "monitor-repair/panel-replacement/index.html")])}\
 {col("تعمیر لپ‌تاپ", [("تعمیر لپ‌تاپ", "laptop-repair/index.html"), ("تعمیر مادربرد", "laptop-repair/motherboard/index.html"), ("تعویض صفحه", "laptop-repair/screen-replacement/index.html"), ("تعویض باطری", "laptop-repair/battery-replacement/index.html"), ("ارتقا: SSD و رم", "laptop-repair/upgrade/index.html")])}\
 {col("لپ‌تاپ بر اساس برند", [("ایسوس", "laptop-repair/asus/index.html"), ("اچ‌پی", "laptop-repair/hp/index.html"), ("دل", "laptop-repair/dell/index.html"), ("لنوو", "laptop-repair/lenovo/index.html"), ("ایسر", "laptop-repair/acer/index.html"), ("ام‌اس‌آی", "laptop-repair/msi/index.html")])}\
-{col("پرینتر، تلویزیون و کامپیوتر", [("تعمیر پرینتر لیزری", "printer-repair/laser/index.html"), ("تعمیر پرینتر جوهرافشان", "printer-repair/inkjet/index.html"), ("تعمیر بک‌لایت تلویزیون", "tv-repair/backlight/index.html"), ("تعمیر برد تلویزیون", "tv-repair/board/index.html"), ("تعمیر کامپیوتر رومیزی", "computer-repair/index.html"), ("فروشگاه قطعات", "shop/index.html")])}\
-{col("راهنماهای تعمیر", [("مانیتور روشن است ولی تصویر ندارد", "blog/monitor-no-display/index.html"), ("لپ‌تاپ داغ می‌کند", "blog/laptop-overheating/index.html"), ("گیر کاغذ پرینتر", "blog/printer-paper-jam/index.html"), ("تلویزیون صدا دارد ولی تصویر ندارد", "blog/tv-backlight/index.html"), ("همهٔ مقالات", "blog/index.html")])}      </div>
+{col("آل‌این‌وان، تلویزیون و پرینتر", [("تعمیر آل‌این‌وان", "all-in-one-repair/index.html"), ("تعمیر بک‌لایت تلویزیون", "tv-repair/backlight/index.html"), ("تعمیر برد تلویزیون", "tv-repair/board/index.html"), ("تعمیر کامپیوتر رومیزی", "computer-repair/index.html"), ("تعمیر پرینتر لیزری", "printer-repair/laser/index.html"), ("تعمیر پرینتر جوهرافشان", "printer-repair/inkjet/index.html"), ("فروشگاه قطعات", "shop/index.html")])}\
+{col("راهنماهای تعمیر", [("مانیتور روشن است ولی تصویر ندارد", "blog/monitor-no-display/index.html"), ("لپ‌تاپ داغ می‌کند", "blog/laptop-overheating/index.html"), ("تلویزیون صدا دارد ولی تصویر ندارد", "blog/tv-backlight/index.html"), ("گیر کاغذ پرینتر", "blog/printer-paper-jam/index.html"), ("همهٔ مقالات", "blog/index.html")])}      </div>
     </div>
   </section>'''
 

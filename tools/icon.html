@@ -1,20 +1,32 @@
 <!doctype html>
 <!-- منبع آیکون اپل (۱۸۰×۱۸۰، تمام‌صفحه بدون گوشهٔ گرد؛ iOS خودش گرد می‌کند). رندر:
      chrome --headless=new --hide-scrollbars --window-size=180,180 --screenshot=../assets/img/apple-touch-icon.png tools/icon.html -->
-<html lang="fa" dir="rtl">
+<html lang="fa" dir="ltr">
 <head>
 <meta charset="utf-8">
 <style>
-html,body{margin:0;width:180px;height:180px;overflow:hidden;background:linear-gradient(135deg,#12544C,#082A26)}
-body{display:grid;place-items:center}
-svg{width:150px;height:150px}
+@page{size:180px 180px;margin:0}
+html,body{margin:0;padding:0;width:180px;height:180px;overflow:hidden;background:linear-gradient(135deg,#13584F,#072723)}
+svg{display:block;width:180px;height:180px}
 </style>
 </head>
 <body>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect x="12.5" y="15" width="39" height="26" rx="4" fill="none" stroke="#EAF2EF" stroke-width="2.8"/>
-  <path d="M17.5 29.5c3.2-9.5 6.5-9.5 9.7 0s6.5 9.5 9.7 0 6.5-9.5 9.7 0" fill="none" stroke="#E8892B" stroke-width="3" stroke-linecap="round"/>
-  <path d="M32 41v6.5M24 50h16" fill="none" stroke="#EAF2EF" stroke-width="2.8" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="180" height="180">
+  <defs>
+    <linearGradient id="bmBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#13584F"/>
+      <stop offset="1" stop-color="#072723"/>
+    </linearGradient>
+    <linearGradient id="bmScr" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0A2B27"/>
+      <stop offset="1" stop-color="#051815"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" fill="url(#bmBg)"/>
+  <rect x="11" y="13.5" width="42" height="27.5" rx="4.5" fill="url(#bmScr)" stroke="#F2F5F2" stroke-width="3"/>
+  <path d="M18.5 27.25 C22.8 16.25, 27.7 16.25, 32 27.25 S41.2 38.25, 45.5 27.25" fill="none" stroke="#E8892B" stroke-opacity=".26" stroke-width="6.5" stroke-linecap="round"/>
+  <path d="M18.5 27.25 C22.8 16.25, 27.7 16.25, 32 27.25 S41.2 38.25, 45.5 27.25" fill="none" stroke="#EE8E2E" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M32 41.5v7.5M22.5 50.5h19" fill="none" stroke="#F2F5F2" stroke-width="3" stroke-linecap="round"/>
 </svg>
 </body>
 </html>

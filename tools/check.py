@@ -18,7 +18,7 @@ def warn(msg): warns.append(msg)
 
 def read(p): return io.open(p, encoding="utf-8").read()
 
-pages = sorted(p.replace("\\", "/") for p in glob.glob("**/*.html", recursive=True) if not p.startswith("tools"))
+pages = sorted(p.replace("\\", "/") for p in glob.glob("**/*.html", recursive=True) if not p.startswith("tools") and not os.path.basename(p).startswith("_"))
 sm = read("sitemap.xml")
 sm_urls = set(re.findall(r"<loc>([^<]+)</loc>", sm))
 
@@ -28,8 +28,9 @@ for p in pages:
     tag = p
 
     # --- one h1, title, description, canonical, viewport, lang/dir
-    if len(re.findall(r"<h1[\s>]", s)) != 1:
-        err(f"{tag}: h1 count = {len(re.findall(r'<h1[\\s>]', s))}")
+    h1_n = len(re.findall(r"<h1[\s>]", s))
+    if h1_n != 1:
+        err(f"{tag}: h1 count = {h1_n}")
     t = re.search(r"<title>(.*?)</title>", s, re.S)
     if not t or not t.group(1).strip(): err(f"{tag}: missing <title>")
     elif len(t.group(1).strip()) > 75: warn(f"{tag}: title is {len(t.group(1).strip())} chars")
