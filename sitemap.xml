@@ -25,7 +25,7 @@
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://bozorgmehrmonitor.ir/printer-repair/</loc>
+    <loc>https://bozorgmehrmonitor.ir/all-in-one-repair/</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -35,6 +35,12 @@
     <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://bozorgmehrmonitor.ir/printer-repair/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://bozorgmehrmonitor.ir/shop/</loc>
