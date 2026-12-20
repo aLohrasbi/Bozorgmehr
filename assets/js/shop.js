@@ -42,12 +42,13 @@
   }
   var ICONS = {
     phone: svg('<path d="M6.6 3h3l1.5 4-2 1.5a12 12 0 0 0 6.4 6.4l1.5-2 4 1.5v3A2.6 2.6 0 0 1 18 20 15 15 0 0 1 4 6a2.6 2.6 0 0 1 2.6-3Z"/>'),
-    wa: svg('<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><path d="M8.6 9.2h.01M12 9.2h.01M15.4 9.2h.01"/>', ' stroke-width="1.9"'),
+    wa: svg('<path d="M3.6 20.2 4.64 15.75A8.5 8.5 0 1 1 8.01 19.01Z"/><path d="M9.4 8.2h1.3l.7 2-.9.8a5.4 5.4 0 0 0 2.5 2.5l.8-.9 2 .7v1.3a1.3 1.3 0 0 1-1.3 1.3A6.8 6.8 0 0 1 8.1 9.5a1.3 1.3 0 0 1 1.3-1.3Z"/>', ' stroke-width="1.8"'),
     tg: svg('<path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/>', ' stroke-width="1.9"'),
-    bale: svg('<path d="M14 9a2 2 0 0 1-2 2H6l-4 4V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2z"/><path d="M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1"/>', ' stroke-width="1.9"'),
+    bale: svg('<path d="M12 3.5a8.5 8.5 0 0 1 8.5 8.5c0 4.7-3.8 8.5-8.5 8.5a8.4 8.4 0 0 1-3.8-.9L4 20.5l1.1-4A8.5 8.5 0 0 1 12 3.5Z"/><path d="m8.4 12.2 2.4 2.4 4.9-5.1" stroke-width="2.1"/>', ' stroke-width="1.8"'),
     monitor: svg('<rect x="3" y="4.5" width="18" height="12.5" rx="2.2"/><path d="M12 17v3.2M8.5 20.2h7"/>'),
     laptop: svg('<rect x="5" y="4.5" width="14" height="10" rx="1.8"/><path d="M2.8 18.2h18.4"/>'),
     printer: svg('<path d="M7 8.5V4.2h10v4.3"/><rect x="3.6" y="8.5" width="16.8" height="7.6" rx="1.8"/><path d="M7 13.6h10v6.2H7z"/>'),
+    aio: svg('<rect x="2.6" y="4" width="18.8" height="13.2" rx="2.2"/><path d="M2.6 14.4h18.8"/><circle cx="12" cy="6.2" r=".7" fill="currentColor" stroke="none"/><path d="M12 17.2v3M8.2 20.2h7.6"/>'),
     tv: svg('<rect x="3" y="5.5" width="18" height="12.5" rx="2.2"/><path d="M8 21h8"/>'),
     box: svg('<path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/>'),
     cable: svg('<path d="M2.5 8.5h4.6v7H2.5zM16.9 8.5h4.6v7h-4.6z"/><path d="M7.1 12c1.6-2.7 3.4-2.7 4.9 0s3.4 2.7 4.9 0"/>'),
@@ -77,6 +78,7 @@
     ["monitor", "مانیتور"],
     ["laptop", "لپ"],
     ["printer", "پرینتر چاپگر"],
+    ["aio", "آل این وان آل‌این‌وان all-in-one aio"],
     ["tv", "تلویزیون"]
   ];
   function iconFor(p) {
@@ -216,7 +218,7 @@
       h +=
         '<a class="channel" href="https://ble.ir/' + encodeURIComponent(BA) + '" target="_blank" rel="noopener">' +
         '<span class="channel__ico">' + ICONS.bale + "</span>" +
-        '<span class="channel__txt"><b>بله</b><small>' + esc(BA) + "</small></span></a>";
+        '<span class="channel__txt"><b>بله</b><small class="ltr">@' + esc(BA) + "</small></span></a>";
     }
     channelsBox.innerHTML = h;
   }
